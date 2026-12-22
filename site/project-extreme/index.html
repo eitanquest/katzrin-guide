@@ -72,6 +72,11 @@ h2{margin-top:36px}
 }
 @media(max-width:400px){td{grid-template-columns:6.3rem minmax(0,1fr)}}
 @media(max-width:650px){.offer-panel{padding:16px 14px}.offer{padding:16px 12px}#engagement{margin-top:44px}.next-row{gap:4px}}
+.pay{font-weight:700;margin-top:6px}
+.pays{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pays li{background:#fff;border:1px solid var(--line);padding:10px 12px;margin:0;font-size:15px;line-height:1.35}.pays strong{display:block;font-size:18px}
+.own{margin:0 0 20px}
+@media(max-width:760px){.pays{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
 <header><h1>Project Extreme automation map</h1>
 <p>Sizes: S is a day or two, M is several days, and L is a week or more. Groups 3 to 7 get ordered with AY and Esther at the end of Phase 1.</p></header>
@@ -81,7 +86,7 @@ h2{margin-top:36px}
 <tr><td data-l="#">1b</td><td data-l="Automation">Deposit match</td><td data-l="Size"><span class="z zM">M</span></td><td data-l="Output (goal)">Each gift on the proposed gifts board in Monday is marked reconciled against its Chase deposit; anything that doesn't match is flagged there for Esther; AY and Esther get a weekly summary</td><td data-l="Inputs"><ul><li>Daily Chase deposits (through QuickBooks if it's connected, otherwise view-only Chase access)</li><li>The proposed gifts board in Monday that 1a fills</li><li>How long each platform takes to pay out, and the fees it takes off</li></ul></td><td data-l="Process">Read deposits → match by platform, amount and date → mark reconciled → flag the rest</td></tr>
 <tr><td data-l="#">1c</td><td data-l="Automation">Approve, record and thank</td><td data-l="Size"><span class="z zM">M</span></td><td data-l="Output (goal)">The gift and its notes are saved in DonorSnap, the thank-you letter is in Esther's print queue, and the item is marked done on the proposed gifts board</td><td data-l="Inputs"><ul><li>Gifts already matched to a Chase deposit in 1b</li><li>A staff member logged in to DonorSnap</li><li>The thank-you letter templates used now</li><li>AY's yes on each batch of gifts</li></ul></td><td data-l="Process">AY approves → Claude in Chrome enters it in DonorSnap → letter generated → queued to print</td></tr>
 <tr><td data-l="#">1d</td><td data-l="Automation">Checks in the mail</td><td data-l="Size"><span class="z zS">S</span></td><td data-l="Output (goal)">Each paper check is an item on the same proposed gifts board in Monday, then goes through 1b and 1c like any other gift</td><td data-l="Inputs"><ul><li>Esther's Genius Scan of each check</li><li>The bank deposit slip or record showing which checks went in</li></ul></td><td data-l="Process">Scan → read donor and amount → Monday item → 1b and 1c</td></tr></tbody></table></section>
-<section id="group-2"><h2>2. Donor Relationships · L</h2><p class="why">AY has “about 400 or more people” to keep warm, meet with and be on top of, and says, “I don't have a good handle on it.” If he doesn't do it, “we don't have money to sustain the organization.” Meanwhile, the Yossie Stern follow-ups are “falling through the cracks.”</p><table><colgroup><col class="k"><col class="a"><col class="s"><col class="o"><col class="i"><col></colgroup><thead>
+<section id="group-2"><h2>2. Donor Relationships · L</h2><p class="why">AY has “about 400 or more people” to keep warm, meet with and be on top of, and says, “I don't have a good handle on it.” Those relationships are what sustain the organization. Meanwhile, the Yossie Stern follow-ups are “falling through the cracks.”</p><table><colgroup><col class="k"><col class="a"><col class="s"><col class="o"><col class="i"><col></colgroup><thead>
 <tr><th>#</th><th>Automation</th><th>Size</th><th>Output (goal)</th><th>Inputs</th><th>Process</th></tr></thead><tbody>
 <tr><td data-l="#">2a</td><td data-l="Automation">Donor dialer, finished</td><td data-l="Size"><span class="z zL">L</span></td><td data-l="Output (goal)">Every call, text and email is logged in the dialer until there's an outcome; the result then goes to the Donor Lead Management board in Monday and to DonorSnap, and the donor moves to next year's quarter</td><td data-l="Inputs"><ul><li>AY's call list from the Donor Lead Management board in Monday, or from DonorSnap</li><li>The donor dialer already built</li><li>A staff member logged in to DonorSnap (to save the gift and call notes)</li><li>AY's iPhone, for calling and dictating what happened</li></ul></td><td data-l="Process">Load list → call or text → log result → on outcome, update both systems → move quarter</td></tr>
 <tr><td data-l="#">2b</td><td data-l="Automation">“My donors” tiers</td><td data-l="Size"><span class="z zS">S</span></td><td data-l="Output (goal)">A live list in Monday of donors who gave $1,000+ or give $360+ every year, each with a next-contact date that feeds the dialer (2a); plus mailing lists for the newsletter and the ambassadors</td><td data-l="Inputs"><ul><li>Each donor's gift dates and amounts, from DonorSnap's daily export email</li><li>The list of ambassadors and their donors from the campaign dashboard</li></ul></td><td data-l="Process">Tag by rule → set next-contact dates → send due donors to the dialer</td></tr>
@@ -114,8 +119,10 @@ h2{margin-top:36px}
 <div class="offer">
 <div class="offer-top">
 <div><h3>Initial engagement</h3><p>Comprehensive discovery + first implementation</p></div>
-<div><div class="price">$5,000</div><div class="fine">Fixed project fee · USD</div></div>
+<div><div class="price">$5,000</div><div class="fine">Fixed project fee · USD</div><div class="pay">Four payments of $1,250</div></div>
 </div>
+<ol class="pays"><li><strong>$1,250</strong> At signing</li><li><strong>$1,250</strong> When the daily gift sweep is live</li><li><strong>$1,250</strong> When deposit matching is live</li><li><strong>$1,250</strong> At handover</li></ol>
+<p class="own"><strong>Project Extreme owns everything we build.</strong> This is not a subscription.</p>
 <div class="offer-grid">
 <div class="offer-panel"><h3>1. Exhaustive discovery</h3>
 <p>One shared blueprint for all seven areas and 18 proposed automations.</p>
@@ -136,6 +143,7 @@ h2{margin-top:36px}
 <li>Bring paper checks into the same workflow.</li>
 <li>Test the agreed workflow, document remaining manual steps and hand it over to the team.</li>
 </ul>
+<p><strong>Complete when</strong> gifts from the agreed platforms go from arrival to thank-you letter, with 30 days of fixes included.</p>
 <p class="fine">The precise implementation scope is confirmed after technical discovery. Unsupported integrations will be identified, and alternatives agreed before implementation.</p></div>
 </div>
 </div>
@@ -149,7 +157,7 @@ h2{margin-top:36px}
 <div class="next-row" style="--accent:#d6e4fa"><strong>6. Office Admin</strong><span>Price after discovery</span></div>
 <div class="next-row" style="--accent:#e6dcf6"><strong>7. Records and Files</strong><span>Price after discovery</span></div>
 </div>
-<p class="fine">The implementation order after the first priorities will be agreed together. Third-party subscriptions, usage charges, payment schedule, and ongoing support arrangements are to be agreed separately. The roadmap is a vision, not a commitment to deliver unvalidated integrations.</p>
+<p class="fine">The implementation order after the first priorities will be agreed together. Third-party subscriptions, usage charges, and ongoing support arrangements are to be agreed separately. The roadmap is a vision, not a commitment to deliver unvalidated integrations.</p>
 </section>
 
 </main></body></html>
