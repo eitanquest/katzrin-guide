@@ -79,7 +79,7 @@ h2{margin-top:36px}
 @media(max-width:760px){.pays{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
 <header><h1>Project Extreme automation map</h1>
-<p>Sizes: S is a day or two, M is several days, and L is a week or more. Groups 3 to 7 get ordered with AY and Esther at the end of Phase 1.</p></header>
+<p>Sizes: S is a day or two, M is several days, and L is a week or more. Groups 3 to 7 get ordered with AY and Esther in the larger discovery.</p></header>
 <div id="groups"><section id="group-1"><h2>1. Money In: from gift to thank-you · L</h2><p class="why">Money comes in through “about 10 platforms,” and someone has to check each one, know who the donor is, and answer “Where did that money come from?” Esther Klaus was doing that every week, and with her out AY calls it a “big fire.” Matching the deposits in Chase “is not simple” either, and every gift still has to be entered in DonorSnap and thanked, “from A to Z.”</p><table><colgroup><col class="k"><col class="a"><col class="s"><col class="o"><col class="i"><col></colgroup><thead>
 <tr><th>#</th><th>Automation</th><th>Size</th><th>Output (goal)</th><th>Inputs</th><th>Process</th></tr></thead><tbody>
 <tr><td data-l="#">1a</td><td data-l="Automation">Daily gift sweep</td><td data-l="Size"><span class="z zM">M</span></td><td data-l="Output (goal)">Every morning, each new platform gift is an item on a gifts board in Monday (proposed; to confirm with AY), showing donor, amount, platform and who it's credited to, and AY and Esther get a short summary message</td><td data-l="Inputs"><ul><li>Gift data from each donor platform and login access (DonorsFund, OJC, Pledger, Fidelity and the rest)</li><li>AY's rules for who a gift is credited to: the match campaign, AY or Yossie Stern (still to be written down)</li><li>DonorSnap's daily export email (to match the donor and credit)</li><li>Esther Klaus's recorded walkthrough of how she checks each platform</li></ul></td><td data-l="Process">Read new grants → look up donor → assign credit → create Monday item → send summary</td></tr>
@@ -115,24 +115,23 @@ h2{margin-top:36px}
 
 <section id="engagement" aria-labelledby="engagement-title">
 <h2 id="engagement-title">From vision to implementation</h2>
-<p>The roadmap above describes the outcomes we want to achieve. The first step is to establish what is technically possible, then implement the highest-priority workflow. The intention is to build on the systems Project Extreme already uses rather than introduce another dashboard.</p>
+<p>The roadmap above describes the outcomes we want to achieve. The first step is a surgical discovery focused on Money In, and then building it. A larger discovery for the other six areas comes later. The intention is to build on the systems Project Extreme already uses rather than introduce another dashboard.</p>
 <div class="offer">
 <div class="offer-top">
-<div><h3>Initial engagement</h3><p>Comprehensive discovery + first implementation</p></div>
+<div><h3>Initial engagement</h3><p>Surgical discovery + Money In, from gift to thank-you</p></div>
 <div><div class="price">$5,000</div><div class="fine">Fixed project fee · USD</div><div class="pay">Four payments of $1,250</div></div>
 </div>
 <ol class="pays"><li><strong>$1,250</strong> At signing</li><li><strong>$1,250</strong> When the daily gift sweep is live</li><li><strong>$1,250</strong> When deposit matching is live</li><li><strong>$1,250</strong> At handover</li></ol>
 <p class="own"><strong>Project Extreme owns everything we build.</strong> This is not a subscription.</p>
 <div class="offer-grid">
-<div class="offer-panel"><h3>1. Exhaustive discovery</h3>
-<p>One shared blueprint for all seven areas and 18 proposed automations.</p>
+<div class="offer-panel"><h3>1. Surgical discovery</h3>
+<p>Focused only on what Money In needs, from gift to thank-you.</p>
 <ul>
-<li>Map every workflow from input to outcome, including process steps, owners, dependencies and decision rules.</li>
-<li>Identify human approval points, exceptions and required manual steps.</li>
-<li>Validate access, permissions and feasibility across the existing systems.</li>
-<li>Evaluate API and webhook integrations, Zapier or n8n, MCP, Google Workspace, Claude, Chrome and appropriate fallback methods.</li>
-<li>Identify existing software and integrations that can be reused; assess reliability, recurring costs and token consumption.</li>
-<li>Deliver a prioritized implementation plan with defined scope and pricing for subsequent projects.</li>
+<li>Map the four Money In automations from input to outcome, including steps, owners and the rules for who each gift is credited to.</li>
+<li>Agree which donation platforms are included and how we get access to each one.</li>
+<li>Confirm the best way to connect DonorSnap, Monday and the Chase deposits.</li>
+<li>Identify approval points, exceptions and any steps that stay manual.</li>
+<li>Deliver a short build plan with the agreed platforms, scope and running costs.</li>
 </ul></div>
 <div class="offer-panel"><h3>2. Money In: gift to thank-you</h3>
 <p>Implement the first priority: a controlled workflow that takes incoming gifts from capture through acknowledgment.</p>
@@ -144,18 +143,19 @@ h2{margin-top:36px}
 <li>Test the agreed workflow, document remaining manual steps and hand it over to the team.</li>
 </ul>
 <p><strong>Complete when</strong> gifts from the agreed platforms go from arrival to thank-you letter, with 30 days of fixes included.</p>
-<p class="fine">The precise implementation scope is confirmed after technical discovery. Unsupported integrations will be identified, and alternatives agreed before implementation.</p></div>
+<p class="fine">The precise implementation scope is confirmed after the surgical discovery. Unsupported integrations will be identified, and alternatives agreed before implementation.</p></div>
 </div>
 </div>
 <h2>Subsequent implementation projects</h2>
-<p>Each subsequent area is a separately scoped, fixed-price project, approved before work begins. The initial discovery work is reused rather than repeated; project-specific technical validation is included where needed.</p>
+<p>Before the other six areas, a larger discovery maps them together and sets their order, scope and price. It builds on what we learn from Money In. Each area is then its own fixed-price project, approved before work begins.</p>
 <div class="next-list">
-<div class="next-row" style="--accent:#fde6c8"><strong>2. Donor Relationships</strong><span>Price after discovery</span></div>
-<div class="next-row" style="--accent:#faf0b8"><strong>3. Running the Day</strong><span>Price after discovery</span></div>
-<div class="next-row" style="--accent:#d9efd6"><strong>4. Event Planning</strong><span>Price after discovery</span></div>
-<div class="next-row" style="--accent:#cfecec"><strong>5. Programs and Impact</strong><span>Price after discovery</span></div>
-<div class="next-row" style="--accent:#d6e4fa"><strong>6. Office Admin</strong><span>Price after discovery</span></div>
-<div class="next-row" style="--accent:#e6dcf6"><strong>7. Records and Files</strong><span>Price after discovery</span></div>
+<div class="next-row" style="--accent:#000"><strong>Larger discovery: the other six areas</strong><span>Priced separately</span></div>
+<div class="next-row" style="--accent:#fde6c8"><strong>2. Donor Relationships</strong><span>Price after the larger discovery</span></div>
+<div class="next-row" style="--accent:#faf0b8"><strong>3. Running the Day</strong><span>Price after the larger discovery</span></div>
+<div class="next-row" style="--accent:#d9efd6"><strong>4. Event Planning</strong><span>Price after the larger discovery</span></div>
+<div class="next-row" style="--accent:#cfecec"><strong>5. Programs and Impact</strong><span>Price after the larger discovery</span></div>
+<div class="next-row" style="--accent:#d6e4fa"><strong>6. Office Admin</strong><span>Price after the larger discovery</span></div>
+<div class="next-row" style="--accent:#e6dcf6"><strong>7. Records and Files</strong><span>Price after the larger discovery</span></div>
 </div>
 <p class="fine">The implementation order after the first priorities will be agreed together. Third-party subscriptions, usage charges, and ongoing support arrangements are to be agreed separately. The roadmap is a vision, not a commitment to deliver unvalidated integrations.</p>
 </section>
