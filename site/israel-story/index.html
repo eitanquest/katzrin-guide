@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14323a">
+<title>Israel Story: Hebrew episodes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314323a'/><path d='M12 9l12 7-12 7z' fill='%23f2b84b'/></svg>">
+<style>
+:root{--bg:#f3f5f3;--card:#fff;--ink:#14323a;--mute:#5b7077;--line:#d9e0dd;--deep:#14323a;--gold:#f2b84b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d22;--card:#14292f;--ink:#e9f0ee;--mute:#9db1b5;--line:#25414a;--deep:#091519}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(210px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main,.in{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--deep);color:#fff;padding:28px 0 24px}
+h1{margin:0;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+header p{margin:8px 0 0;color:#c3d3d4}
+#resume{margin-top:18px;background:var(--gold);color:#14323a;border-radius:12px;padding:13px 18px;font-weight:650;text-align:left;width:100%}
+.tools{display:flex;gap:10px;margin:18px 0 12px}
+.tools input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;font-size:16px}
+.tools button{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+.ep{display:flex;gap:14px;width:100%;text-align:left;padding:16px 4px;align-items:flex-start}
+.pb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.pb svg{width:22px;fill:var(--gold)}
+.on .pb{background:var(--gold)}.on .pb svg{fill:#14323a}
+.tx{flex:1;min-width:0;display:block}
+.tx b{display:block;font-size:18px;line-height:1.25}
+.he{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.bl{display:block;margin-top:6px;font-size:15px}
+.me{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.bar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+#msg{padding:32px 4px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;padding:24px 4px}
+footer a{color:inherit}
+#pl{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;border-top:1px solid #2b4a53;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+#now{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#err{color:#ffc9b8;font-size:14px}
+#seek{width:100%;height:28px;margin:4px 0 0;accent-color:var(--gold)}
+.t{display:flex;justify-content:space-between;font-size:13px;color:#c3d3d4;font-variant-numeric:tabular-nums}
+.c{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.c button{min-width:52px;height:52px;border-radius:26px;font-weight:600;font-size:15px}
+#play{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+#play svg{width:28px;fill:#14323a}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Israel Story</h1><p>The Hebrew episodes of סיפור ישראלי. Tap one to play.</p><button id="resume" hidden></button></div></header>
+<main>
+<div class="tools"><input id="q" type="search" placeholder="Search episodes" aria-label="Search episodes"><button id="sort"></button></div>
+<ul id="list"></ul><div id="msg">Loading episodes…</div>
+<footer>Personal player. Audio streams from the show's own feed and belongs to Israel Story. English titles and descriptions are unofficial translations. <a href="https://www.israelstory.org/he/" rel="noopener" target="_blank">Visit the official site</a></footer>
+</main>
+<section id="pl" aria-label="Player" hidden><div class="in">
+<div id="now"></div><div id="err" role="alert"></div>
+<input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Position">
+<div class="t"><span id="cur">0:00</span><span id="left"></span></div>
+<div class="c"><button id="speed" aria-label="Playback speed"></button><button id="back" aria-label="Back 15 seconds">−15s</button><button id="play" aria-label="Play"></button><button id="fwd" aria-label="Forward 30 seconds">+30s</button><button id="next" aria-label="Next episode">Next</button></div>
+</div></section>
+<audio id="a" preload="metadata"></audio>
+<script>
+const $=i=>document.getElementById(i),a=$('a');
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+let st={pos:{},done:{},last:null,speed:1,newest:false};
+try{Object.assign(st,JSON.parse(localStorage.israelStory||'{}'))}catch{}
+const save=()=>{try{localStorage.israelStory=JSON.stringify(st)}catch{}};
+let eps=[],cur=null,dragging=false,want=0,rows={};
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const mins=s=>Math.max(1,Math.round(s/60))+' min';
+const name=e=>(/^\d+$/.test(e.num)?e.num+'. ':'')+e.title;
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const total=()=>isFinite(a.duration)&&a.duration?a.duration:cur?.dur||0;
+
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  let l=eps.filter(e=>(e.num+' '+e.title+' '+e.he+' '+e.blurb).toLowerCase().includes(q));
+  if(st.newest)l=l.slice().reverse();
+  $('sort').textContent=st.newest?'Newest first':'Oldest first';
+  $('msg').hidden=!!l.length;if(!l.length)$('msg').textContent='No episodes match that search.';
+  rows={};
+  $('list').replaceChildren(...l.map(e=>{
+    const li=el('li'),b=el('button','ep'),pb=el('span','pb'),tx=el('span','tx');
+    const h=el('b','',name(e));h.dir='auto';tx.append(h);
+    if(e.translated){const he=el('span','he');const bd=el('bdi','',e.he);bd.lang='he';he.append(bd);tx.append(he)}
+    const bl=el('span','bl',e.blurb);bl.dir='auto';
+    const me=el('span','me'),bar=el('span','bar'),i=el('i');bar.append(i);tx.append(bl,me,bar);
+    b.append(pb,tx);b.onclick=()=>cur===e?toggle():start(e);li.append(b);
+    rows[e.id]={li,b,pb,me,bar,i,e};paint(e.id);return li}));
+}
+function paint(id){
+  const r=rows[id];if(!r)return;const e=r.e,on=cur===e,p=st.pos[id]||0,playing=on&&!a.paused;
+  r.li.className=on?'on':'';r.pb.innerHTML=playing?PAUSE:PLAY;
+  r.b.setAttribute('aria-label',(playing?'Pause ':'Play ')+name(e));
+  r.me.textContent=st.done[id]?mins(e.dur)+' · Played':p>5?mins(e.dur-p)+' left':mins(e.dur);
+  r.bar.hidden=!(p>5);r.i.style.width=Math.min(100,p/e.dur*100)+'%';
+}
+function load(e){
+  const old=cur;cur=e;st.last=e.id;save();
+  want=st.pos[e.id]||0;a.src=e.url;a.playbackRate=a.defaultPlaybackRate=st.speed;
+  $('pl').hidden=false;$('err').textContent='';$('now').textContent=name(e);$('resume').hidden=true;
+  if(old)paint(old.id);paint(e.id);tick();
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Israel Story',album:'סיפור ישראלי'});
+}
+function go(){a.play().catch(x=>{if(x.name!=='AbortError')$('err').textContent='Could not start playback. Tap play to try again.'})}
+function start(e){load(e);go()}
+function toggle(){if(!cur)return;if(!a.paused)return a.pause();if(a.error)load(cur);$('err').textContent='';go()}
+function seekTo(t){t=Math.max(0,Math.min(total()-1,t));if(a.readyState)a.currentTime=t;else want=t;st.pos[cur.id]=t;tick()}
+const here=()=>want||a.currentTime;
+function next(){const i=eps.indexOf(cur);if(eps[i+1])start(eps[i+1])}
+function tick(){
+  const d=total(),t=here();$('seek').max=Math.floor(d)||1;
+  if(!dragging){$('seek').value=t;$('cur').textContent=fmt(t);$('left').textContent='-'+fmt(d-t)}
+  $('seek').setAttribute('aria-valuetext',fmt(t)+' of '+fmt(d));
+}
+a.onloadedmetadata=()=>{if(want){a.currentTime=Math.min(want,Math.max(0,a.duration-1));want=0}tick()};
+let lastSave=0;
+a.ontimeupdate=()=>{if(!cur||want)return;st.pos[cur.id]=a.currentTime;tick();if(Date.now()-lastSave>4000){lastSave=Date.now();save();paint(cur.id)}};
+a.onplay=a.onpause=()=>{const p=!a.paused;$('play').innerHTML=p?PAUSE:PLAY;$('play').setAttribute('aria-label',p?'Pause':'Play');save();if(cur)paint(cur.id)};
+a.onplaying=()=>{if(st.done[cur.id]){delete st.done[cur.id];paint(cur.id)}};
+a.onended=()=>{const id=cur.id;st.done[id]=1;delete st.pos[id];save();paint(id);next()};
+a.onerror=()=>{if(cur)$('err').textContent='This episode could not load. Check your connection, then tap play.'};
+addEventListener('pagehide',save);
+$('play').innerHTML=PLAY;$('play').onclick=toggle;
+$('back').onclick=()=>seekTo(here()-15);$('fwd').onclick=()=>seekTo(here()+30);$('next').onclick=next;
+$('seek').oninput=()=>{dragging=true;$('cur').textContent=fmt(+$('seek').value);$('left').textContent='-'+fmt(total()-$('seek').value)};
+$('seek').onchange=()=>{dragging=false;seekTo(+$('seek').value)};
+const sp=()=>$('speed').textContent=st.speed+'×';sp();
+$('speed').onclick=()=>{const s=[.75,1,1.25,1.5,2];st.speed=s[(s.indexOf(st.speed)+1)%s.length];a.playbackRate=a.defaultPlaybackRate=st.speed;sp();save()};
+$('q').oninput=render;$('sort').onclick=()=>{st.newest=!st.newest;save();render()};
+if('mediaSession'in navigator)for(const[k,f]of[['play',go],['pause',()=>a.pause()],['seekbackward',()=>seekTo(here()-15)],['seekforward',()=>seekTo(here()+30)],['nexttrack',next],['seekto',d=>seekTo(d.seekTime)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+fetch('episodes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{eps=j;render();
+  const l=eps.find(e=>e.id===st.last);
+  if(l&&!cur&&(st.pos[l.id]||0)>5){$('resume').hidden=false;$('resume').textContent='▶ Continue '+name(l)+' at '+fmt(st.pos[l.id]);$('resume').onclick=()=>start(l)}
+}).catch(()=>{$('msg').textContent='Episodes could not load. Refresh to try again.'});
+</script>
+</body>
+</html>
